@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const sections = [
   { id: 's1', label: '1. Qu\'est-ce qu\'un cookie ?' },
   { id: 's2', label: '2. Cookies utilisés sur ce site' },
-  { id: 's3', label: '3. Cookies tiers (Google Analytics)' },
+  { id: 's3', label: "3. Mesure d'audience (Google Analytics, Cloudflare)" },
   { id: 's4', label: '4. Gérer vos préférences' },
   { id: 's5', label: '5. Données personnelles' },
   { id: 's6', label: '6. Vos droits' },
@@ -148,7 +148,7 @@ export default function PolitiqueConfidentialite() {
             </section>
 
             <section id="s3">
-              <h2 style={h2Style}>3. Cookies tiers (Google Analytics)</h2>
+              <h2 style={h2Style}>3. Mesure d&apos;audience (Google Analytics, Cloudflare)</h2>
               <div style={bodyStyle}>
                 <p>
                   Ce site utilise <strong>Google Analytics</strong>, un service d&apos;analyse d&apos;audience fourni par Google LLC.
@@ -162,6 +162,22 @@ export default function PolitiqueConfidentialite() {
                 <p className="mt-3">
                   L&apos;adresse IP des visiteurs est anonymisée avant toute transmission à Google. Aucune donnée
                   permettant d&apos;identifier personnellement un visiteur n&apos;est transmise.
+                </p>
+                <p className="mt-3">
+                  Ce site utilise également <strong>Cloudflare Web Analytics</strong>, fourni par Cloudflare, Inc., pour
+                  mesurer l&apos;audience et la rapidité d&apos;affichage des pages. Ce service ne dépose aucun cookie,
+                  n&apos;utilise pas le stockage de votre navigateur et ne cherche pas à vous suivre d&apos;un site à
+                  l&apos;autre : il fournit uniquement des statistiques agrégées (pages vues, pays, type d&apos;appareil,
+                  performances). Il n&apos;est donc pas listé parmi les cookies ci-dessus. Plus d&apos;informations sur{' '}
+                  <a
+                    href="https://www.cloudflare.com/web-analytics/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#3b3fc4' }}
+                  >
+                    cloudflare.com/web-analytics
+                  </a>
+                  .
                 </p>
                 <div className="mt-4 rounded-xl px-5 py-4" style={{ background: '#f0f4ff', border: '1px solid rgba(59,63,196,0.12)' }}>
                   <p style={{ fontSize: '13px' }}>
