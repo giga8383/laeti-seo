@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Cookie, X } from '@phosphor-icons/react';
 import { inter } from '@/lib/fonts';
 
@@ -17,8 +16,9 @@ function CookieIcon() {
     <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
       <Cookie size={22} weight="regular" />
       {crumbs.map((c, i) => (
-        <motion.span
+        <span
           key={i}
+          className="cookie-crumb"
           style={{
             position: 'absolute',
             bottom: '-2px',
@@ -28,20 +28,7 @@ function CookieIcon() {
             borderRadius: '50%',
             background: 'currentColor',
             display: 'block',
-            originX: '50%',
-            originY: '50%',
-          }}
-          animate={{
-            y: [0, 10, 18],
-            opacity: [0, 0.8, 0],
-            scale: [1, 0.9, 0.6],
-          }}
-          transition={{
-            duration: 1.4,
-            delay: c.delay,
-            repeat: Infinity,
-            repeatDelay: 1.2,
-            ease: 'easeIn',
+            animationDelay: `${c.delay}s`,
           }}
         />
       ))}
@@ -131,14 +118,19 @@ export default function CookieConsent() {
 
   return (
     <>
+      <style>{`
+        @keyframes cookie-crumb { 0% { transform: translateY(0) scale(1); opacity: 0; } 27% { transform: translateY(10px) scale(0.9); opacity: 0.8; } 54%, 100% { transform: translateY(18px) scale(0.6); opacity: 0; } }
+        .cookie-crumb { opacity: 0; animation: cookie-crumb 2.6s ease-in infinite; }
+        @keyframes cookie-btn-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes cookie-bar-in { from { opacity: 0; transform: translateY(100px); } to { opacity: 1; transform: translateY(0); } }
+        .cookie-btn-in { animation: cookie-btn-in 0.25s ease both; }
+        .cookie-bar-in { animation: cookie-bar-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        @media (prefers-reduced-motion: reduce) { .cookie-crumb, .cookie-btn-in, .cookie-bar-in { animation: none; } .cookie-crumb { opacity: 0; } }
+      `}</style>
       {/* Bouton discret */}
-      <AnimatePresence>
         {!visible && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.25 }}
+          <button
+            className="cookie-btn-in"
             onClick={() => setVisible(true)}
             aria-label="Gestion des cookies"
             style={{
@@ -173,19 +165,14 @@ export default function CookieConsent() {
             }}
           >
             <CookieIcon />
-          </motion.button>
+          </button>
         )}
-      </AnimatePresence>
 
       {/* Barre cookie */}
-      <AnimatePresence>
         {visible && (
-          <motion.div
+          <div
             ref={barRef}
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 100, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+            className="cookie-bar-in"
             style={{
               position: 'fixed',
               bottom: 0,
@@ -299,9 +286,8 @@ export default function CookieConsent() {
             >
               <X size={14} weight="bold" />
             </button>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

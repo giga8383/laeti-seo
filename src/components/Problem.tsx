@@ -1,4 +1,4 @@
-import ProblemStory from './ProblemStory';
+import ProblemStory from './ProblemStoryLazy';
 
 /* Section « Vous vous reconnaissez ? » : le contenu et l'animation sont dans ProblemStory (composant client). */
 export default function Problem() {

@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -28,24 +27,24 @@ export default function MagneticButton({
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });
-  const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
+  // Déplacement direct de l'élément (propriété CSS `translate`) avec une transition douce :
+  // même effet qu'avant sans charger de bibliothèque d'animation.
+  const move = (x: number, y: number) => {
+    if (ref.current) ref.current.style.translate = `${x}px ${y}px`;
+  };
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
+    move(
+      (e.clientX - (rect.left + rect.width / 2)) * strength,
+      (e.clientY - (rect.top + rect.height / 2)) * strength,
+    );
   };
 
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const handleMouseLeave = () => move(0, 0);
 
-  const Tag = as === 'a' ? motion.a : motion.button;
+  const Tag = as === 'a' ? 'a' : 'button';
 
   return (
     <Tag
@@ -53,12 +52,11 @@ export default function MagneticButton({
       href={as === 'a' ? href : undefined}
       target={as === 'a' ? target : undefined}
       rel={as === 'a' ? rel : undefined}
-      style={{ x: springX, y: springY, ...style }}
+      style={{ transition: 'translate 0.25s cubic-bezier(0.22, 1, 0.36, 1)', ...style }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      whileTap={{ scale: 0.97 }}
-      className={className}
+      className={`${className} active:scale-[0.97]`}
     >
       {children}
     </Tag>

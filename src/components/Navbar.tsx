@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { List, X, CaretDown, CaretRight } from '@phosphor-icons/react';
 import MagneticButton from './MagneticButton';
 import { inter } from '@/lib/fonts';
@@ -218,13 +217,9 @@ export default function Navbar() {
                 />
               </button>
 
-              <AnimatePresence>
-                {offreOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -6, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              {offreOpen && (
+                  <div
+                    className="nav-pop-in"
                     style={{
                       position: 'absolute',
                       top: 'calc(100% + 12px)',
@@ -258,9 +253,8 @@ export default function Navbar() {
                         </div>
                       </a>
                     ))}
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
 
             {navLinks.slice(1).map(({ label, href }) => (
@@ -324,28 +318,17 @@ export default function Navbar() {
       </nav>
 
       {/* Menu mobile : voile + panneau pleine largeur (visible sous 1024 px, comme le burger) */}
-      <AnimatePresence>
-        {menuOpen && (
+      {menuOpen && (
           <>
-            <motion.div
-              key="menu-overlay"
+            <div
               aria-hidden="true"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
               onClick={() => setMenuOpen(false)}
-              className="pointer-events-auto fixed inset-0 -z-10 lg:hidden"
+              className="nav-fade-in pointer-events-auto fixed inset-0 -z-10 lg:hidden"
               style={{ background: 'rgba(14,14,64,0.60)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)', touchAction: 'none' }}
             />
-            <motion.div
-              key="menu-sheet"
+            <div
               id="mobile-menu"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-auto mt-2 w-full overflow-y-auto rounded-3xl p-3 lg:hidden"
+              className="nav-sheet-in pointer-events-auto mt-2 w-full overflow-y-auto rounded-3xl p-3 lg:hidden"
               style={{
                 maxHeight: 'calc(100dvh - 96px)',
                 overscrollBehavior: 'contain',
@@ -411,10 +394,9 @@ export default function Navbar() {
                 </span>
                 Faire le point sur ma visibilité
               </a>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
     </div>
   );
 }

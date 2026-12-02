@@ -210,3 +210,13 @@ body {
 body[data-mobile-menu] a[aria-label^="Nous contacter"] {
   display: none !important;
 }
+
+
+/* Entrées du menu (remplacent framer-motion) */
+@keyframes nav-pop-in { from { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(0.97); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
+@keyframes nav-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nav-sheet-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.nav-pop-in { animation: nav-pop-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nav-fade-in { animation: nav-fade-in 0.2s ease both; }
+.nav-sheet-in { animation: nav-sheet-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .nav-pop-in, .nav-fade-in, .nav-sheet-in { animation: none; } }

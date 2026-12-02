@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Plus, Minus } from '@phosphor-icons/react';
-import { motion } from 'framer-motion';
 import ScrollReveal from './ScrollReveal';
 import { inter } from '@/lib/fonts';
 import { homeFaqs } from '@/lib/home-faq';
@@ -24,15 +23,19 @@ function FAQItem({ q, a }: { q: string; a: string }) {
       </button>
       {/* Réponse toujours présente dans le HTML (repliée par la hauteur) pour que le texte
           balisé en FAQPage soit lisible par les robots dès le rendu initial. */}
-      <motion.div
-        initial={false}
-        animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        style={{ overflow: 'hidden' }}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateRows: open ? '1fr' : '0fr',
+          opacity: open ? 1 : 0,
+          transition: 'grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
         aria-hidden={!open}
       >
-        <p className="pb-6 text-white/60" style={{ fontFamily: 'Inter, "Inter Fallback"', fontStyle: 'normal', fontWeight: 400, fontSize: '16px', lineHeight: '26px' }}>{a}</p>
-      </motion.div>
+        <div style={{ overflow: 'hidden', minHeight: 0 }}>
+          <p className="pb-6 text-white/60" style={{ fontFamily: 'Inter, "Inter Fallback"', fontStyle: 'normal', fontWeight: 400, fontSize: '16px', lineHeight: '26px' }}>{a}</p>
+        </div>
+      </div>
     </div>
   );
 }

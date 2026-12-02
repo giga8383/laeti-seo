@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Plus, Minus } from '@phosphor-icons/react';
-import { motion, AnimatePresence } from 'framer-motion';
 import ScrollReveal from './ScrollReveal';
 import { inter } from '@/lib/fonts';
 
@@ -81,29 +80,28 @@ function FaqItem({
           </span>
         </button>
 
-        <AnimatePresence initial={false}>
-          {isOpen && (
-            <motion.div
-              key="content"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              style={{ overflow: 'hidden' }}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateRows: isOpen ? '1fr' : '0fr',
+            opacity: isOpen ? 1 : 0,
+            transition: 'grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+          aria-hidden={!isOpen}
+        >
+          <div style={{ overflow: 'hidden', minHeight: 0 }}>
+            <p
+              className="px-6 pb-6 text-white/55"
+              style={{
+                fontFamily: inter.style.fontFamily,
+                fontSize: '14px',
+                lineHeight: '24px',
+              }}
             >
-              <p
-                className="px-6 pb-6 text-white/55"
-                style={{
-                  fontFamily: inter.style.fontFamily,
-                  fontSize: '14px',
-                  lineHeight: '24px',
-                }}
-              >
-                {item.a}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              {item.a}
+            </p>
+          </div>
+        </div>
       </div>
     </ScrollReveal>
   );
