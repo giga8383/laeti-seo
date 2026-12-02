@@ -1,13 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import MagneticButton from './MagneticButton';
 import { inter } from '@/lib/fonts';
 
 export default function HeroContent() {
   const [revealed, setRevealed] = useState(false);
+  // L'animation est en CSS pur (elle démarre avant l'hydratation) : un minuteur évite de rater son événement de fin
+  useEffect(() => {
+    const t = setTimeout(() => setRevealed(true), 1100);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <div className="flex flex-col items-start gap-8">
 
@@ -51,6 +55,9 @@ export default function HeroContent() {
       <style>{`
         .hero-glow { color: #e8c320; cursor: default; text-shadow: 0 0 0 rgba(255,212,38,0);
                      transition: color 0.4s ease, text-shadow 0.4s ease; }
+        @keyframes hero-rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
+        .hero-rise { animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        @media (prefers-reduced-motion: reduce) { .hero-rise { animation-duration: 0.01ms; animation-delay: 0s !important; } }
         .hero-glow:hover { color: #ffe27a; text-shadow: 0 0 14px rgba(255,212,38,0.95), 0 0 38px rgba(255,212,38,0.7), 0 0 90px rgba(255,212,38,0.45); }
       `}</style>
 
@@ -67,36 +74,22 @@ export default function HeroContent() {
       >
         {/* Le masque de l'animation d'entrée est retiré une fois terminée, pour que le halo ne soit pas coupé */}
         <span className={`block pb-[0.06em] ${revealed ? '' : 'overflow-hidden'}`}>
-          <motion.span
-            className="hero-glow inline-block"
-            initial={{ y: '105%' }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <span className="hero-glow hero-rise inline-block">
             Consultant
-          </motion.span>
+          </span>
         </span>
         <span className={`relative block pb-[0.06em] ${revealed ? '' : 'overflow-hidden'}`}>
-          <motion.span
-            className="hero-glow inline-block"
-            initial={{ y: '105%' }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <span className="hero-glow hero-rise inline-block" style={{ animationDelay: '0.1s' }}>
             SEO local
-          </motion.span>
+          </span>
         </span>
         <span className="block overflow-hidden pb-[0.06em]">
-          <motion.span
-            className="block"
-            initial={{ y: '105%' }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            onAnimationComplete={() => setRevealed(true)}
-            style={{ fontSize: '0.5em', lineHeight: 1.08, letterSpacing: '0.005em', paddingTop: '0.25em' }}
+          <span
+            className="hero-rise block"
+            style={{ animationDelay: '0.2s', fontSize: '0.5em', lineHeight: 1.08, letterSpacing: '0.005em', paddingTop: '0.25em' }}
           >
             pour les artisans et les entreprises de l&apos;habitat
-          </motion.span>
+          </span>
         </span>
       </h1>
 
