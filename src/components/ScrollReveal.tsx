@@ -15,6 +15,8 @@ interface ScrollRevealProps {
   duration?: number;
   /** Numéro de la carte : elle sort « du fond » (petite, floue, légèrement tournée), dans un sens propre à chaque numéro. */
   emerge?: number;
+  /** Apparition « en vrille » : la carte tourne sur elle-même (tour complet en 3D) en ralentissant, quand elle arrive à l'écran. */
+  spin?: boolean;
 }
 
 export default function ScrollReveal({
@@ -26,6 +28,7 @@ export default function ScrollReveal({
   flip = false,
   duration = 0.55,
   emerge,
+  spin = false,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement & HTMLLIElement>(null);
   const [visible, setVisible] = useState(false);
@@ -33,6 +36,11 @@ export default function ScrollReveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Animation en vrille : pas de mouvement si l'appareil demande de réduire les animations
+    if (spin && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -40,11 +48,32 @@ export default function ScrollReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0 }
+      // En vrille : la carte part quand elle est déjà un peu entrée dans l'écran, pas dès qu'elle effleure le bas
+      { threshold: 0, rootMargin: spin ? '0px 0px -14% 0px' : '0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [spin]);
+
+  if (spin) {
+    return (
+      <Tag
+        ref={ref}
+        className={className}
+        style={{
+          opacity: visible ? 1 : 0,
+          transform: visible
+            ? 'perspective(900px) rotateY(0deg) scale(1)'
+            : 'perspective(900px) rotateY(-720deg) scale(0.55)',
+          transformOrigin: '50% 50%',
+          transition: `opacity 0.35s ${delay}s ease-out, transform 1.5s ${delay}s cubic-bezier(0.1, 0.75, 0.2, 1)`,
+          willChange: 'opacity, transform',
+        }}
+      >
+        {children}
+      </Tag>
+    );
+  }
 
   if (emerge !== undefined) {
     const dir = [-1, 1, 1, -1, 1, -1][emerge % 6];

@@ -51,7 +51,7 @@ function Card({
 }) {
   const isYes = type === 'yes';
   return (
-    <ScrollReveal delay={delay}>
+    <ScrollReveal spin delay={delay}>
       <div
         className="flex gap-4 rounded-2xl p-5"
         style={{
@@ -159,7 +159,7 @@ export default function OffreForWho() {
             </ScrollReveal>
             <div className="space-y-3">
               {forYes.map((item, i) => (
-                <Card key={i} item={item} type="yes" delay={0.18 + i * 0.06} />
+                <Card key={i} item={item} type="yes" delay={0} />
               ))}
             </div>
           </div>
@@ -191,7 +191,7 @@ export default function OffreForWho() {
             </ScrollReveal>
             <div className="space-y-3">
               {forNo.map((item, i) => (
-                <Card key={i} item={item} type="no" delay={0.18 + i * 0.06} />
+                <Card key={i} item={item} type="no" delay={0} />
               ))}
             </div>
           </div>
