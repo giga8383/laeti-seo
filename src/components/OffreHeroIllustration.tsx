@@ -347,13 +347,13 @@ export default function OffreHeroIllustration() {
       <div
         className="absolute"
         style={{
-          bottom: '20px', left: '12px',
+          bottom: '20px', left: '8px',
           borderRadius: '16px',
           background: 'rgba(255,255,255,0.06)',
           border: '1px solid rgba(255,255,255,0.14)',
           backdropFilter: 'blur(10px)',
           padding: '14px 18px',
-          width: 'min(210px, 46%)',
+          width: 'min(210px, 44%)',
           boxShadow: '0 12px 30px -10px rgba(0,0,0,0.4)',
         }}
       >
@@ -373,13 +373,13 @@ export default function OffreHeroIllustration() {
       <div
         className="absolute"
         style={{
-          bottom: '20px', right: '12px',
+          bottom: '20px', right: '8px',
           borderRadius: '16px',
           background: 'rgba(255,212,38,0.09)',
           border: '1px solid rgba(255,212,38,0.28)',
           backdropFilter: 'blur(10px)',
           padding: '14px 18px',
-          width: 'min(210px, 46%)',
+          width: 'min(210px, 44%)',
           boxShadow: oneLanded
             ? '0 10px 28px -8px rgba(255,212,38,0.4), 0 0 34px 3px rgba(255,212,38,0.4)'
             : '0 10px 28px -8px rgba(255,212,38,0.18)',
