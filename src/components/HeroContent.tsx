@@ -105,7 +105,7 @@ export default function HeroContent() {
       <div className="flex flex-wrap items-center gap-4">
         <MagneticButton
           as="a"
-          href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+          href="https://calendly.com/laetitia_laghezza_seo_local/20min"
           target="_blank"
           rel="noopener noreferrer"
           className="group flex items-center gap-2.5 rounded-full bg-[#ffd426] px-7 py-3.5 text-[#1b1b5e] active:scale-[0.98]"

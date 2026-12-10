@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://laeti-seo.fr/og-image-2.jpg', width: 2400, height: 1260, alt: 'Laeti SEO, consultante SEO local pour artisans et professionnels de l’habitat' }],
     title: 'Consultante SEO dans le Var | Laeti SEO',
     description:
-      'Spécialiste SEO local dans le Var pour les pros de l\'habitat. Diagnostic de visibilité Google, fiche Google Business Profile, plan d\'action priorisé en 5 jours.',
+      'Spécialiste SEO / GEO local dans le Var pour les pros de l\'habitat. Diagnostic de visibilité Google, fiche Google Business Profile, plan d\'action priorisé en 5 jours.',
   },
 };
 
@@ -867,7 +867,7 @@ export default function ConsultantSEOToulonPage() {
 
                     <MagneticButton
                       as="a"
-                      href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+                      href="https://calendly.com/laetitia_laghezza_seo_local/20min"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-auto flex w-full items-center justify-center gap-2 rounded-full py-3.5 font-bold transition-all duration-300 active:scale-[0.98]"
@@ -1319,7 +1319,7 @@ export default function ConsultantSEOToulonPage() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <a
-                  href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+                  href="https://calendly.com/laetitia_laghezza_seo_local/20min"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#ffd426] px-8 py-4 font-bold text-[#1b1b5e] transition-all duration-300 hover:brightness-105 active:scale-[0.98]"

@@ -297,7 +297,7 @@ export default function AuditSEOLocalPage() {
                 <ScrollReveal delay={0.18}>
                   <div className="flex flex-wrap items-center gap-4 mb-14">
                     <a
-                      href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+                      href="https://calendly.com/laetitia_laghezza_seo_local/20min"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full bg-[#ffd426] px-6 py-3.5 font-bold text-[#1b1b5e] transition-all duration-300 hover:brightness-105 active:scale-[0.98]"
@@ -1077,7 +1077,7 @@ export default function AuditSEOLocalPage() {
             <ScrollReveal>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <a
-                  href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+                  href="https://calendly.com/laetitia_laghezza_seo_local/20min"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#ffd426] px-8 py-4 font-bold text-[#1b1b5e] transition-all duration-300 hover:brightness-105 active:scale-[0.98]"

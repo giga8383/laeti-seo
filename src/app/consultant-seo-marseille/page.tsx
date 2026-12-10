@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://laeti-seo.fr/og-image-2.jpg', width: 2400, height: 1260, alt: 'Laeti SEO, consultante SEO local pour artisans et professionnels de l’habitat' }],
     title: 'Consultante SEO Marseille | Laeti SEO',
     description:
-      'Spécialiste SEO local à Marseille pour les pros de l\'habitat. Diagnostic de visibilité, Google Business Profile, présence locale. Plan d\'action livré en 5 jours.',
+      'Spécialiste SEO / GEO local à Marseille pour les pros de l\'habitat. Diagnostic de visibilité, Google Business Profile, présence locale. Plan d\'action livré en 5 jours.',
   },
 };
 
@@ -829,7 +829,7 @@ export default function ConsultantSEOMarseilePage() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <a
-                  href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+                  href="https://calendly.com/laetitia_laghezza_seo_local/20min"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#ffd426] px-8 py-4 font-bold text-[#1b1b5e] transition-all duration-300 hover:brightness-105 active:scale-[0.98]"

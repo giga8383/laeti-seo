@@ -15,7 +15,7 @@ export const siteJsonLd = {
       name: 'Laetitia Laghezza',
       alternateName: 'Laeti SEO',
       jobTitle: 'Consultante SEO local',
-      description: "Spécialiste SEO local pour les professionnels de l'habitat. Dans le marketing digital et l'e-commerce depuis 2007, dans le SEO depuis plus de 12 ans.",
+      description: "Spécialiste SEO / GEO local pour les professionnels de l'habitat. Dans le marketing digital et l'e-commerce depuis 2007, dans le SEO depuis plus de 12 ans.",
       url: 'https://laeti-seo.fr',
       worksFor: { '@id': 'https://laeti-seo.fr/#business' },
       sameAs: ['https://www.linkedin.com/in/laetitia-laghezza-seo-local/'],

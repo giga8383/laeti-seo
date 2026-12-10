@@ -45,7 +45,7 @@ export default function FinalCTA({
             <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
               <MagneticButton
                 as="a"
-                href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+                href="https://calendly.com/laetitia_laghezza_seo_local/20min"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-full bg-[#ffd426] px-9 py-4 text-[#1b1b5e] transition-[filter] duration-300 hover:brightness-105 active:scale-[0.98]"

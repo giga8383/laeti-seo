@@ -78,7 +78,7 @@ export default function SprintSection() {
             </p>
             <MagneticButton
               as="a"
-              href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+              href="https://calendly.com/laetitia_laghezza_seo_local/20min"
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0 rounded-full bg-[#27279a] px-8 py-4 text-white transition-[filter] duration-300 hover:brightness-110 active:scale-[0.98]"

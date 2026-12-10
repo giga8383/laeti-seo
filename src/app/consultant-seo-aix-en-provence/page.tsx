@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://laeti-seo.fr/og-image-2.jpg', width: 2400, height: 1260, alt: 'Laeti SEO, consultante SEO local pour artisans et professionnels de l’habitat' }],
     title: 'Consultant SEO local à Aix-en-Provence | décoration & habitat | Laeti SEO',
     description:
-      'Spécialiste SEO local à Aix-en-Provence pour les pros de la décoration et de l\'habitat. Diagnostic à 790 €, sprint local 3 mois à 500 €/mois (3 mois minimum). Résultats concrets, sans jargon.',
+      'Spécialiste SEO / GEO local à Aix-en-Provence pour les pros de la décoration et de l\'habitat. Diagnostic à 790 €, sprint local 3 mois à 500 €/mois (3 mois minimum). Résultats concrets, sans jargon.',
   },
 };
 
@@ -1347,7 +1347,7 @@ export default function ConsultantSEOAixPage() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <a
-                  href="https://calendly.com/laetitia_laghezza_seo_local/30min"
+                  href="https://calendly.com/laetitia_laghezza_seo_local/20min"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#ffd426] px-8 py-4 font-bold text-[#1b1b5e] transition-all duration-300 hover:brightness-105 active:scale-[0.98]"

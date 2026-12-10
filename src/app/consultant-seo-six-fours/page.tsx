@@ -10,7 +10,7 @@ import { inter } from '@/lib/fonts';
 
 const URL = 'https://laeti-seo.fr/consultant-seo-six-fours';
 const BUSINESS_ID = 'https://laeti-seo.fr/#business';
-const CALENDLY = 'https://calendly.com/laetitia_laghezza_seo_local/30min';
+const CALENDLY = 'https://calendly.com/laetitia_laghezza_seo_local/20min';
 
 const TITLE = "Consultant SEO à Six-Fours-les-Plages pour l'habitat";
 const DESCRIPTION =
