@@ -32,12 +32,14 @@ const trust = [
         <circle cx="12" cy="10" r="3" stroke="#ffd426" strokeWidth="2"/>
       </svg>
     ),
-    title: 'Spécialiste SEO local',
+    title: 'Spécialiste SEO / GEO local',
     body: 'Focalisée sur la visibilité locale des pros de l’habitat : fiche Google, avis, cartes.',
   },
 ];
 
 const HIDDEN_ON = ['/mentions-legales', '/cgv', '/politique-de-confidentialite'];
+// Pages où la carte « guide gratuit » est masquée (l'utilisateur a déjà le guide).
+const HIDE_GUIDE_CARD_ON = ['/merci-guide-trouvable'];
 
 export default function PreFooter() {
   const pathname = usePathname();
@@ -126,6 +128,7 @@ export default function PreFooter() {
       </section>
 
       {/* ── Carte guide gratuit — fond blanc + glow jaune ── */}
+      {!HIDE_GUIDE_CARD_ON.includes(pathname) && (
       <section style={{ background: '#ffffff', borderTop: '1px solid rgba(39,39,154,0.06)' }}>
         <div className="mx-auto max-w-7xl px-6 py-12">
 
@@ -263,6 +266,7 @@ export default function PreFooter() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }
