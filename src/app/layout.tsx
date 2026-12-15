@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import PreFooter from "@/components/PreFooter";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import PencilCursor from "@/components/PencilCursor";
+import SnowFall from "@/components/SnowFall";
 import { outfit, inter } from "@/lib/fonts";
 import { siteJsonLd } from "@/lib/site-jsonld";
 import "./globals.css";
@@ -106,6 +107,7 @@ export default function RootLayout({
         <Footer />
         <WhatsAppButton />
         <PencilCursor />
+        <SnowFall />
         <CookieConsent />
         <GoogleAnalytics />
       </body>
