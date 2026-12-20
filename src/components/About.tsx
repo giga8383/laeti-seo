@@ -68,27 +68,12 @@ export default function About() {
                 }}
               >
                 <Image
-                  src="/laeti-3-indigo.webp"
+                  src="/laeti-hero.webp"
                   alt="Laeti, consultante SEO local pour les professionnels de l'habitat"
                   fill
                   className="object-cover object-center"
                   sizes="(max-width: 768px) 100vw, 420px"
                   priority
-                />
-                {/* Overlay couleur site — mix-blend-mode soft-light */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: 'rgba(59,63,196,0.22)',
-                    mixBlendMode: 'soft-light',
-                  }}
-                />
-                {/* Dégradé bas */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: 'linear-gradient(to top, rgba(59,63,196,0.30) 0%, transparent 50%)',
-                  }}
                 />
                 {/* Inner glow bord */}
                 <div

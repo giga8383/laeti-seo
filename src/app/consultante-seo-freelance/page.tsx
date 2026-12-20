@@ -266,7 +266,7 @@ export default function ConsultanteSeoFreelancePage() {
                   }}
                 >
                   <Image
-                    src="/laeti-3-indigo.webp"
+                    src="/laeti-hero.webp"
                     alt="Laetitia Laghezza, consultante SEO freelance"
                     fill
                     priority
