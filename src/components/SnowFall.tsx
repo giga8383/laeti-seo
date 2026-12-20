@@ -15,7 +15,7 @@ import { useEffect, useRef } from 'react';
 const MAX_PILE = 34; // hauteur max du tas de neige (px)
 const COL_W = 4; // largeur d'une colonne du tas (px)
 
-type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase: number };
+type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase: number; blue: boolean };
 
 export default function SnowFall() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -42,6 +42,7 @@ export default function SnowFall() {
       vy: 28 + Math.random() * 45,
       drift: 8 + Math.random() * 18,
       phase: Math.random() * Math.PI * 2,
+      blue: Math.random() < 0.4, // ~4 flocons sur 10 sont bleutés brillants
     });
 
     const resize = () => {
@@ -54,7 +55,7 @@ export default function SnowFall() {
       const cols = Math.ceil(w / COL_W) + 1;
       const old = pile;
       pile = Array.from({ length: cols }, (_, i) => old[i] ?? 0);
-      const count = Math.min(220, Math.max(60, Math.round(w / 8)));
+      const count = Math.min(140, Math.max(40, Math.round(w / 13)));
       while (flakes.length < count) flakes.push(spawn(true));
       flakes.length = count;
     };
@@ -91,9 +92,7 @@ export default function SnowFall() {
       // « sol » = bas réel de la page (visible seulement quand on arrive en bas)
       const base = document.documentElement.scrollHeight - window.scrollY;
 
-      // blanc + fin contour bleu : visible sur les fonds sombres comme sur les sections claires
-      ctx.fillStyle = 'rgba(255,255,255,0.95)';
-      ctx.strokeStyle = 'rgba(59,63,196,0.45)';
+      // mélange de flocons blancs et bleutés, avec fin contour bleu : visibles sur fonds sombres comme clairs
       ctx.lineWidth = 0.8;
       for (const f of flakes) {
         f.y += f.vy * dt;
@@ -116,11 +115,23 @@ export default function SnowFall() {
           Object.assign(f, spawn(false));
           continue;
         }
+        if (f.blue) {
+          // bleuté brillant : légère lueur, un peu transparent
+          ctx.fillStyle = 'rgba(160,200,255,0.62)';
+          ctx.strokeStyle = 'rgba(70,110,230,0.4)';
+          ctx.shadowColor = 'rgba(120,170,255,0.75)';
+          ctx.shadowBlur = 6;
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,0.6)';
+          ctx.strokeStyle = 'rgba(59,63,196,0.32)';
+          ctx.shadowBlur = 0;
+        }
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       }
+      ctx.shadowBlur = 0;
 
       smooth();
 
