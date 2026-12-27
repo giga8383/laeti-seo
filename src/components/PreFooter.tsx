@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { inter } from '@/lib/fonts';
 import ScrollReveal from './ScrollReveal';
@@ -166,22 +167,19 @@ export default function PreFooter() {
 
             {/* Icône + texte */}
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '20px', flex: '1 1 300px' }}>
-              <div style={{
-                flexShrink: 0,
-                width: '58px', height: '58px',
-                borderRadius: '15px',
-                background: 'rgba(255,212,38,0.14)',
-                border: '1.5px solid rgba(255,212,38,0.55)',
-                boxShadow: '0 0 20px rgba(255,212,38,0.25)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-              }}>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="#27279a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                  <polyline points="14,2 14,8 20,8" stroke="#27279a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                  <line x1="9" y1="13" x2="15" y2="13" stroke="#27279a" strokeWidth="1.8" strokeLinecap="round"/>
-                  <line x1="9" y1="17" x2="13" y2="17" stroke="#27279a" strokeWidth="1.8" strokeLinecap="round"/>
-                </svg>
-              </div>
+              <Image
+                src="/ressources/trouvable-couverture.webp"
+                alt="Couverture du guide TROUVABLE"
+                width={72}
+                height={102}
+                style={{
+                  flexShrink: 0,
+                  width: '72px', height: 'auto',
+                  borderRadius: '6px',
+                  transform: 'rotate(-4deg)',
+                  boxShadow: '0 8px 20px -6px rgba(27,27,94,0.45), 0 0 18px rgba(255,212,38,0.35)',
+                }}
+              />
 
               <div>
                 <span style={{
